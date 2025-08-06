@@ -1,59 +1,35 @@
-# 用户登录登出系统
+# A股日频行情数据管理
 
-一个简单的用户登录登出系统，使用Flask和SQLite数据库。
+本项目包含4个主要Python文件，实现了A股日频行情数据的获取、SQL存储、增量更新、容错恢复和数据校验。
 
-## 功能特性
+## 文件说明
 
-- 用户注册和登录
-- 用户登出
-- 登录历史记录
-- 用户会话管理
-- 美观的Bootstrap界面
+- `data_fetcher.py`：使用 akshare 获取近1年全A股日频行情数据。
+- `db_manager.py`：负责sqlite数据库的保存、追加、读取和完整性校验。
+- `data_increment.py`：每日收盘后增量添加新数据。
+- `data_recover.py`：数据库丢失时自动全量恢复。
 
-## 数据库结构
+## 依赖
 
-### 用户表 (User)
-- id: 主键
-- username: 用户名（唯一）
-- email: 邮箱（唯一）
-- password_hash: 密码哈希
-- created_at: 创建时间
-- last_login: 最后登录时间
+- akshare
+- pandas
 
-### 登录记录表 (LoginLog)
-- id: 主键
-- user_id: 用户ID（外键）
-- login_time: 登录时间
-- logout_time: 登出时间
-- ip_address: IP地址
+请先安装依赖：
 
-## 安装和运行
-
-1. 安装依赖：
-```bash
-pip install -r requirements.txt
+```
+pip install akshare pandas
 ```
 
-2. 运行应用：
-```bash
-python app.py
-```
+## 使用方法
 
-3. 访问应用：
-打开浏览器访问 http://localhost:5001
+1. 全量获取并保存数据：
+   - 运行 `data_fetcher.py` 获取数据
+   - 用 `db_manager.py` 的 `save_to_db` 保存
+2. 增量更新：
+   - 每日收盘后运行 `data_increment.py`
+3. 数据库丢失时恢复：
+   - 运行 `data_recover.py`
+4. 数据校验：
+   - 运行 `db_manager.py` 的 `check_db_integrity()`
 
-## 使用说明
-
-1. 首先注册一个新用户
-2. 使用注册的用户名和密码登录
-3. 在仪表板查看用户信息
-4. 在个人资料页面查看登录历史
-5. 点击登出按钮退出登录
-
-## 技术栈
-
-- Flask: Web框架
-- SQLAlchemy: ORM数据库操作
-- SQLite: 数据库
-- Bootstrap: 前端UI框架
-- Werkzeug: 密码哈希处理 
+数据库文件默认保存在 `instance/users.db`。

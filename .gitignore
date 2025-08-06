@@ -24,10 +24,12 @@ MANIFEST
 # Flask
 instance/
 .webassets-cache
+instance/*.db
 
 # Database
 *.db
 *.sqlite
+.env
 *.sqlite3
 
 # Environment variables
@@ -36,6 +38,9 @@ instance/
 env/
 venv/
 ENV/
+.DS_Store
+.idea/
+.vscode/
 env.bak/
 venv.bak/
 
